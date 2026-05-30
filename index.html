@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master Clean - ماستر كلين لخدمات التنظيف</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #0f2240;
+    --navy-light: #163358;
+    --teal: #00d4b8;
+    --teal-dark: #00a896;
+    --teal-glow: rgba(0, 212, 184, 0.15);
+    --gold: #f0c040;
+    --white: #ffffff;
+    --off-white: #f7f9fc;
+    --gray: #8a97aa;
+    --light-gray: #e8edf3;
+    --card-bg: rgba(255,255,255,0.04);
+    --card-border: rgba(0, 212, 184, 0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    direction: rtl;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; right: 0; left: 0;
+    z-index: 100;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,212,184,0.15);
+    transition: all 0.3s;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 46px; height: 46px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--navy);
+    letter-spacing: -1px;
+    flex-shrink: 0;
+  }
+
+  .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .logo-en { font-size: 17px; font-weight: 700; color: var(--teal); letter-spacing: 0.5px; }
+  .logo-ar { font-size: 12px; font-weight: 400; color: var(--gray); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+
+  nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; right: 0; left: 0;
+    height: 2px;
+    background: var(--teal);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+    transform-origin: right;
+  }
+
+  nav a:hover { color: var(--teal); }
+  nav a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    background: var(--teal);
+    color: var(--navy) !important;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: all 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--white) !important;
+    color: var(--navy) !important;
+    transform: translateY(-1px);
+  }
+
+  .nav-cta::after { display: none; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 40px 60px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 50%, rgba(0,212,184,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(0,168,150,0.06) 0%, transparent 50%),
+      linear-gradient(160deg, #0a1628 0%, #0d1e38 50%, #0a1628 100%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,184,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,184,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 80% 50%, black 30%, transparent 80%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,212,184,0.1);
+    border: 1px solid rgba(0,212,184,0.3);
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    color: var(--teal);
+    margin-bottom: 24px;
+    font-weight: 600;
+  }
+
+  .hero-badge-dot {
+    width: 7px; height: 7px;
+    background: var(--teal);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  h1 {
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+
+  h1 .accent { color: var(--teal); }
+  h1 .gold { color: var(--gold); }
+
+  .hero-desc {
+    font-size: 17px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+    margin-bottom: 40px;
+    font-weight: 400;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    color: var(--navy);
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s;
+    box-shadow: 0 8px 32px rgba(0,212,184,0.3);
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 48px rgba(0,212,184,0.4);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    transform: translateY(-2px);
+  }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-circle {
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: rgba(0,212,184,0.06);
+    border: 1px solid rgba(0,212,184,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-circle::before {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    border: 1px dashed rgba(0,212,184,0.1);
+    animation: spin 20s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hero-icon-main {
+    font-size: 100px;
+    filter: drop-shadow(0 0 30px rgba(0,212,184,0.4));
+  }
+
+  .floating-card {
+    position: absolute;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .floating-card.card1 { top: 10%; right: -10%; animation-delay: 0s; }
+  .floating-card.card2 { bottom: 15%; left: -15%; animation-delay: 1.5s; }
+  .floating-card.card3 { top: 55%; right: -20%; animation-delay: 0.8s; }
+
+  .floating-card-icon { font-size: 22px; }
+
+  /* ===== STATS ===== */
+  .stats-bar {
+    background: rgba(0,212,184,0.06);
+    border-top: 1px solid rgba(0,212,184,0.12);
+    border-bottom: 1px solid rgba(0,212,184,0.12);
+    padding: 32px 40px;
+  }
+
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 14px;
+    color: var(--gray);
+    font-weight: 500;
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-full { max-width: 100%; padding: 100px 40px; }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--teal);
+  }
+
+  h2 {
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .section-subtitle {
+    color: rgba(255,255,255,0.6);
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 60px;
+  }
+
+  /* ===== SERVICES ===== */
+  #services { background: var(--navy); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .service-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 36px 28px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--teal-dark));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: right;
+  }
+
+  .service-card:hover {
+    transform: translateY(-8px);
+    background: rgba(0,212,184,0.05);
+    border-color: rgba(0,212,184,0.4);
+    box-shadow: 0 20px 60px rgba(0,212,184,0.1);
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 60px; height: 60px;
+    background: rgba(0,212,184,0.1);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+  }
+
+  .service-card:hover .service-icon {
+    background: rgba(0,212,184,0.2);
+    transform: scale(1.1);
+  }
+
+  .service-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+
+  .service-card p {
+    color: rgba(255,255,255,0.55);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .service-features {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .service-feat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+  }
+
+  .service-feat::before {
+    content: '✓';
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  /* ===== WHY US ===== */
+  .why-section {
+    background: linear-gradient(160deg, #0d1e38 0%, var(--navy) 100%);
+    padding: 100px 40px;
+  }
+
+  .why-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .why-visual {
+    position: relative;
+  }
+
+  .why-big-icon {
+    width: 280px; height: 280px;
+    background: rgba(0,212,184,0.06);
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+    border: 1px solid rgba(0,212,184,0.15);
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .why-badge-floating {
+    position: absolute;
+    background: var(--teal);
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 800;
+    padding: 10px 16px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+
+  .why-badge-floating.b1 { top: -16px; left: -20px; }
+  .why-badge-floating.b2 { bottom: -16px; right: -20px; }
+
+  .why-points {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .why-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .why-point-icon {
+    width: 44px; height: 44px;
+    background: rgba(0,212,184,0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,212,184,0.2);
+  }
+
+  .why-point-text h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .why-point-text p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+  }
+
+  /* ===== PACKAGES ===== */
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .pkg-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 40px 28px;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pkg-card.featured {
+    background: linear-gradient(160deg, rgba(0,212,184,0.12), rgba(0,168,150,0.06));
+    border-color: var(--teal);
+    transform: scale(1.05);
+  }
+
+  .pkg-card.featured::before {
+    content: '⭐ الأكثر طلبًا';
+    position: absolute;
+    top: 0; right: 0; left: 0;
+    background: var(--teal);
+    color: var(--navy);
+    padding: 8px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .pkg-name {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    margin-top: 12px;
+  }
+
+  .pkg-desc {
+    font-size: 14px;
+    color: var(--gray);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .pkg-price {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .pkg-unit {
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 32px;
+  }
+
+  .pkg-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: right;
+    margin-bottom: 32px;
+  }
+
+  .pkg-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .pkg-features li .ck {
+    color: var(--teal);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials-bg {
+    background: rgba(0,212,184,0.03);
+    border-top: 1px solid rgba(0,212,184,0.1);
+    border-bottom: 1px solid rgba(0,212,184,0.1);
+    padding: 100px 40px;
+  }
+
+  .testimonials-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .testi-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 28px;
+    transition: all 0.3s;
+  }
+
+  .testi-card:hover {
+    border-color: rgba(0,212,184,0.3);
+    transform: translateY(-4px);
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 16px;
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+  }
+
+  .testi-text {
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .testi-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    flex-shrink: 0;
+  }
+
+  .testi-name {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .testi-role {
+    font-size: 12px;
+    color: var(--gray);
+  }
+
+  /* ===== CONTACT ===== */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .contact-info h2 { margin-bottom: 20px; }
+
+  .contact-info p {
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: rgba(0,212,184,0.05);
+    border: 1px solid rgba(0,212,184,0.15);
+    border-radius: 14px;
+    margin-bottom: 16px;
+    transition: all 0.2s;
+  }
+
+  .contact-item:hover {
+    background: rgba(0,212,184,0.1);
+    transform: translateX(-4px);
+  }
+
+  .contact-item-icon {
+    width: 46px; height: 46px;
+    background: rgba(0,212,184,0.15);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .contact-item-label {
+    font-size: 12px;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .contact-item-value {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  /* Form */
+  .contact-form {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 40px;
+  }
+
+  .contact-form h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 28px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: var(--white);
+    font-size: 15px;
+    font-family: inherit;
+    direction: rtl;
+    transition: all 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--teal);
+    background: rgba(0,212,184,0.05);
+  }
+
+  .form-group textarea { height: 120px; resize: vertical; }
+
+  .form-group select option { background: var(--navy); }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: rgba(255,255,255,0.3);
+  }
+
+  .form-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+    color: var(--navy);
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.25s;
+    margin-top: 8px;
+  }
+
+  .form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,212,184,0.35);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: rgba(0,0,0,0.4);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 60px 40px 30px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 50px;
+  }
+
+  .footer-brand p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 16px 0 24px;
+    max-width: 280px;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 10px;
+  }
+
+  .social-link {
+    width: 38px; height: 38px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    text-decoration: none;
+    color: var(--gray);
+    transition: all 0.2s;
+  }
+
+  .social-link:hover {
+    background: rgba(0,212,184,0.1);
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  .footer-col h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--white);
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col li {
+    margin-bottom: 12px;
+  }
+
+  .footer-col a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--teal); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--gray);
+  }
+
+  .footer-bottom span { color: var(--teal); }
+
+  /* ===== FLOATING WHATSAPP ===== */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 999;
+    width: 60px; height: 60px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.4);
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    color: white;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.15);
+    box-shadow: 0 12px 40px rgba(37,211,102,0.6);
+  }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,212,184,0.2), transparent);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav ul { display: none; }
+    .hero-content { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-inner { grid-template-columns: 1fr; }
+    .packages-grid { grid-template-columns: 1fr; }
+    .pkg-card.featured { transform: scale(1); }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    nav { padding: 16px 20px; }
+    section { padding: 60px 20px; }
+    .hero { padding: 100px 20px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/201000000000" class="whatsapp-float" title="تواصل عبر واتساب">📱</a>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">MC</div>
+    <div class="logo-text">
+      <span class="logo-en">Master Clean</span>
+      <span class="logo-ar">ماستر كلين</span>
+    </div>
+  </a>
+  <ul>
+    <li><a href="#services">خدماتنا</a></li>
+    <li><a href="#why-us">لماذا نحن</a></li>
+    <li><a href="#packages">الباقات</a></li>
+    <li><a href="#testimonials">آراء العملاء</a></li>
+    <li><a href="#contact" class="nav-cta">احجز الآن</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="max-width:100%; padding-top:100px;">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        خدمات التنظيف المتكاملة
+      </div>
+      <h1>
+        نظافة بمستوى<br>
+        <span class="accent">الماستر</span> ✨<br>
+        <span style="font-size: 0.65em; font-weight: 700; color: rgba(255,255,255,0.75);">في كل زاوية من منزلك</span>
+      </h1>
+      <p class="hero-desc">
+        شركة Master Clean — الرائدة في خدمات النظافة المتكاملة. تنظيف عميق للمنازل والفيلات، وعقود دورية للشركات والمكاتب. نلتزم بالإتقان والاحترافية في كل مهمة.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">🧹 احجز الآن مجانًا</a>
+        <a href="#services" class="btn-outline">استكشف خدماتنا</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-circle">
+        <div class="hero-icon-main">🏠</div>
+      </div>
+      <div class="floating-card card1">
+        <div class="floating-card-icon">✅</div>
+        <div>
+          <div style="font-size:12px; color: rgba(255,255,255,0.6);">ضمان الجودة</div>
+          <div>100% مضمون</div>
+        </div>
+      </div>
+      <div class="floating-card card2">
+        <div class="floating-card-icon">⚡</div>
+        <div>
+          <div style="font-size:12px; color: rgba(255,255,255,0.6);">وقت الاستجابة</div>
+          <div>خلال 2 ساعة</div>
+        </div>
+      </div>
+      <div class="floating-card card3">
+        <div class="floating-card-icon">🛡️</div>
+        <div>
+          <div style="font-size:12px; color: rgba(255,255,255,0.6);">فريق معتمد</div>
+          <div>مدرب ومؤمَّن</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-num">+5000</div>
+      <div class="stat-label">عميل سعيد</div>
+    </div>
+    <div>
+      <div class="stat-num">+10</div>
+      <div class="stat-label">سنوات خبرة</div>
+    </div>
+    <div>
+      <div class="stat-num">98%</div>
+      <div class="stat-label">نسبة الرضا</div>
+    </div>
+    <div>
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">خدمة متواصلة</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag">خدماتنا</div>
+  <h2>خدمات نظافة شاملة<br>لكل الاحتياجات</h2>
+  <p class="section-subtitle">نقدم باقة متكاملة من خدمات التنظيف الاحترافي بأحدث المعدات وأفضل المنظفات الآمنة على الصحة والبيئة.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <h3>تنظيف المنازل والشقق</h3>
+      <p>تنظيف عميق وشامل لكل غرف المنزل، من الأرضيات والحوائط حتى الأسقف والزوايا الخفية.</p>
+      <div class="service-features">
+        <div class="service-feat">تنظيف الأرضيات والسيراميك</div>
+        <div class="service-feat">تلميع وتعقيم الحمامات</div>
+        <div class="service-feat">تنظيف المطابخ بالبخار</div>
+        <div class="service-feat">غسيل الستائر والمفروشات</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🏢</div>
+      <h3>نظافة الشركات والمكاتب</h3>
+      <p>عقود دورية مخصصة للشركات والمؤسسات. بيئة عمل نظيفة تزيد الإنتاجية وتعكس احترافية شركتك.</p>
+      <div class="service-features">
+        <div class="service-feat">عقود يومية وأسبوعية وشهرية</div>
+        <div class="service-feat">تعقيم وتطهير كامل</div>
+        <div class="service-feat">تنظيف الأثاث المكتبي</div>
+        <div class="service-feat">غسيل الزجاج والواجهات</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🏰</div>
+      <h3>تنظيف الفيلات والقصور</h3>
+      <p>خدمة VIP متكاملة للفيلات والمنشآت الكبرى مع فريق متخصص ومعدات صناعية احترافية.</p>
+      <div class="service-features">
+        <div class="service-feat">تنظيف حمامات السباحة</div>
+        <div class="service-feat">تنظيف الحدائق والمداخل</div>
+        <div class="service-feat">تلميع الرخام والجرانيت</div>
+        <div class="service-feat">خدمة VIP أسبوعية</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🪟</div>
+      <h3>غسيل الواجهات والزجاج</h3>
+      <p>تنظيف احترافي للواجهات الزجاجية للمباني والمحلات التجارية على أي ارتفاع.</p>
+      <div class="service-features">
+        <div class="service-feat">غسيل بمعدات متخصصة</div>
+        <div class="service-feat">فريق مؤمَّن ومدرب</div>
+        <div class="service-feat">أي ارتفاع بأمان تام</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🛋️</div>
+      <h3>غسيل الكنب والمفروشات</h3>
+      <p>غسيل وتنظيف بالبخار للكنب والسجاد والستائر مع إزالة البقع العنيدة والروائح.</p>
+      <div class="service-features">
+        <div class="service-feat">تنظيف بالبخار الساخن</div>
+        <div class="service-feat">إزالة البقع والروائح</div>
+        <div class="service-feat">تجفيف سريع ومضمون</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🧴</div>
+      <h3>رش الحشرات والتعقيم</h3>
+      <p>مكافحة الحشرات ورش المبيدات الآمنة مع تعقيم شامل لجميع الأسطح والأركان.</p>
+      <div class="service-features">
+        <div class="service-feat">مواد آمنة معتمدة</div>
+        <div class="service-feat">ضمان النتيجة 3 أشهر</div>
+        <div class="service-feat">تعقيم بالأوزون</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY US -->
+<div class="why-section" id="why-us">
+  <div class="why-inner">
+    <div>
+      <div class="section-tag">لماذا نحن</div>
+      <h2>التزام وإتقان<br>بمستوى الماستر</h2>
+      <p class="section-subtitle" style="margin-bottom:0">نحن لا نمسح الأتربة فقط — نصنع فرقًا حقيقيًا في بيئة حياتك.</p>
+      <div class="why-points">
+        <div class="why-point">
+          <div class="why-point-icon">🎓</div>
+          <div class="why-point-text">
+            <h4>فريق مدرب ومعتمد</h4>
+            <p>جميع أفراد فريقنا يخضعون لتدريب احترافي مستمر وحاصلون على شهادات جودة معتمدة.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-point-icon">🌿</div>
+          <div class="why-point-text">
+            <h4>منظفات آمنة وصديقة للبيئة</h4>
+            <p>نستخدم فقط منتجات تنظيف معتمدة وغير سامة، آمنة تمامًا للأطفال والحيوانات الأليفة.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-point-icon">⏰</div>
+          <div class="why-point-text">
+            <h4>نلتزم بالمواعيد دائمًا</h4>
+            <p>الوقت ثمين، ونحن نعرف ذلك. نصل في موعدنا المحدد وننهي العمل في الوقت المتفق عليه.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-point-icon">💰</div>
+          <div class="why-point-text">
+            <h4>أسعار تنافسية وشفافة</h4>
+            <p>لا رسوم خفية، لا مفاجآت. نقدم عروض أسعار واضحة ومفصلة قبل بدء أي عمل.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-visual">
+      <div class="why-big-icon" style="position:relative">
+        🧹
+        <div class="why-badge-floating b1">🛡️ ضمان مكتوب</div>
+        <div class="why-badge-floating b2">⭐ 10+ سنوات خبرة</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PACKAGES -->
+<section id="packages" style="max-width:1200px;">
+  <div class="section-tag">الباقات والأسعار</div>
+  <h2>اختر الباقة المناسبة لك</h2>
+  <p class="section-subtitle">باقات مرنة تناسب كل الاحتياجات والميزانيات. تواصل معنا للحصول على عرض خاص.</p>
+
+  <div class="packages-grid">
+    <div class="pkg-card">
+      <div style="font-size:40px; margin-bottom:12px;">🏠</div>
+      <div class="pkg-name">الباقة الأساسية</div>
+      <div class="pkg-desc">مثالية للشقق والمنازل الصغيرة</div>
+      <div class="pkg-price">ابدأ من</div>
+      <div class="pkg-unit">تواصل للحصول على السعر</div>
+      <ul class="pkg-features">
+        <li><span class="ck">✓</span> تنظيف كامل للغرف</li>
+        <li><span class="ck">✓</span> تعقيم الحمامات والمطبخ</li>
+        <li><span class="ck">✓</span> تنظيف الأرضيات</li>
+        <li><span class="ck">✓</span> إزالة الأتربة والعناكب</li>
+        <li style="opacity:0.35"><span>✗</span> غسيل الكنب</li>
+        <li style="opacity:0.35"><span>✗</span> تلميع الأثاث</li>
+      </ul>
+      <a href="#contact" class="btn-outline" style="display:block; text-align:center; padding:14px;">احجز الآن</a>
+    </div>
+
+    <div class="pkg-card featured">
+      <div style="font-size:40px; margin-bottom:12px; margin-top:20px;">✨</div>
+      <div class="pkg-name">الباقة الذهبية</div>
+      <div class="pkg-desc">الأكثر طلبًا للمنازل والمكاتب</div>
+      <div class="pkg-price">ابدأ من</div>
+      <div class="pkg-unit">تواصل للحصول على السعر</div>
+      <ul class="pkg-features">
+        <li><span class="ck">✓</span> كل ما في الباقة الأساسية</li>
+        <li><span class="ck">✓</span> غسيل الكنب بالبخار</li>
+        <li><span class="ck">✓</span> تلميع الأثاث والرخام</li>
+        <li><span class="ck">✓</span> غسيل الستائر والنوافذ</li>
+        <li><span class="ck">✓</span> تعطير المنزل</li>
+        <li><span class="ck">✓</span> أولوية في المواعيد</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="display:block; text-align:center; padding:14px; text-decoration:none;">احجز الآن</a>
+    </div>
+
+    <div class="pkg-card">
+      <div style="font-size:40px; margin-bottom:12px;">🏢</div>
+      <div class="pkg-name">عقد الشركات</div>
+      <div class="pkg-desc">عقود دورية مخصصة للأعمال</div>
+      <div class="pkg-price">سعر خاص</div>
+      <div class="pkg-unit">حسب الحجم والتكرار</div>
+      <ul class="pkg-features">
+        <li><span class="ck">✓</span> خدمة يومية أو أسبوعية</li>
+        <li><span class="ck">✓</span> فريق مخصص لشركتك</li>
+        <li><span class="ck">✓</span> تعقيم وتطهير شامل</li>
+        <li><span class="ck">✓</span> تقارير جودة شهرية</li>
+        <li><span class="ck">✓</span> مدير حساب مخصص</li>
+        <li><span class="ck">✓</span> عروض أسعار مرنة</li>
+      </ul>
+      <a href="#contact" class="btn-outline" style="display:block; text-align:center; padding:14px;">طلب عرض سعر</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials-bg" id="testimonials">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-tag">آراء عملائنا</div>
+    <h2>ماذا يقول عملاؤنا؟</h2>
+    <p class="section-subtitle">أكثر من 5000 عميل سعيد يثقون في Master Clean</p>
+
+    <div class="testimonials-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">«خدمة ممتازة جدًا! الفريق جاء في الموعد المحدد وعمل باحترافية عالية. البيت أصبح كأنه جديد. بنوصي بيه لكل الناس.»</p>
+        <div class="testi-author">
+          <div class="testi-avatar">أح</div>
+          <div>
+            <div class="testi-name">أحمد حسن</div>
+            <div class="testi-role">صاحب فيلا — القاهرة الجديدة</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">«عندنا عقد شهري مع ماستر كلين للمكتب. الفريق محترم جدًا والنظافة على مستوى عالي جدًا. موظفين شركتنا بيشكروا كتير.»</p>
+        <div class="testi-author">
+          <div class="testi-avatar">سم</div>
+          <div>
+            <div class="testi-name">سارة محمد</div>
+            <div class="testi-role">مديرة شركة — مدينة نصر</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">«جربت شركات كتير قبلهم لكن ماستر كلين مستوى تاني خالص. التنظيف العميق للكنب كان رائع ومنظفات آمنة على أطفالي.»</p>
+        <div class="testi-author">
+          <div class="testi-avatar">مع</div>
+          <div>
+            <div class="testi-name">منى علي</div>
+            <div class="testi-role">ربة منزل — الشيخ زايد</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" style="max-width:1200px;">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="section-tag">تواصل معنا</div>
+      <h2>احجز الآن<br>واحصل على استشارة مجانية</h2>
+      <p>فريقنا جاهز للرد على استفساراتك وتقديم أفضل الحلول لاحتياجاتك. تواصل معنا الآن واحصل على عرض سعر مجاني خلال ساعات.</p>
+
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div>
+          <div class="contact-item-label">هاتف / واتساب</div>
+          <div class="contact-item-value">01000000000</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-item-icon">📧</div>
+        <div>
+          <div class="contact-item-label">البريد الإلكتروني</div>
+          <div class="contact-item-value">info@masterclean.com</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div>
+          <div class="contact-item-label">منطقة الخدمة</div>
+          <div class="contact-item-value">القاهرة الكبرى والإسكندرية</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-item-icon">🕐</div>
+        <div>
+          <div class="contact-item-label">ساعات العمل</div>
+          <div class="contact-item-value">السبت - الخميس، 8 ص - 10 م</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>📋 اطلب عرض سعر مجاني</h3>
+      <div class="form-group">
+        <label>الاسم الكامل</label>
+        <input type="text" placeholder="ادخل اسمك">
+      </div>
+      <div class="form-group">
+        <label>رقم الهاتف</label>
+        <input type="tel" placeholder="01X XXXX XXXX">
+      </div>
+      <div class="form-group">
+        <label>نوع الخدمة</label>
+        <select>
+          <option>-- اختر الخدمة --</option>
+          <option>تنظيف منزل / شقة</option>
+          <option>تنظيف فيلا</option>
+          <option>عقد شركة / مكتب</option>
+          <option>غسيل كنب وسجاد</option>
+          <option>رش حشرات وتعقيم</option>
+          <option>غسيل واجهات زجاج</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>رسالتك</label>
+        <textarea placeholder="اكتب تفاصيل ما تحتاجه..."></textarea>
+      </div>
+      <button class="form-submit" onclick="alert('شكرًا! سيتواصل معك فريقنا خلال ساعات 🎉')">
+        🚀 إرسال الطلب
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon">MC</div>
+          <div class="logo-text">
+            <span class="logo-en">Master Clean</span>
+            <span class="logo-ar">ماستر كلين</span>
+          </div>
+        </div>
+        <p>شركة Master Clean — الرائدة في خدمات النظافة المتكاملة منذ أكثر من 10 سنوات. نلتزم بالإتقان في كل تفصيلة.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">📘</a>
+          <a href="#" class="social-link">📸</a>
+          <a href="#" class="social-link">🐦</a>
+          <a href="#" class="social-link">▶️</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>خدماتنا</h4>
+        <ul>
+          <li><a href="#">تنظيف المنازل</a></li>
+          <li><a href="#">تنظيف الفيلات</a></li>
+          <li><a href="#">نظافة الشركات</a></li>
+          <li><a href="#">غسيل الكنب</a></li>
+          <li><a href="#">رش الحشرات</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>الشركة</h4>
+        <ul>
+          <li><a href="#">من نحن</a></li>
+          <li><a href="#">لماذا نحن</a></li>
+          <li><a href="#">الباقات</a></li>
+          <li><a href="#">آراء العملاء</a></li>
+          <li><a href="#">تواصل معنا</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>مناطق الخدمة</h4>
+        <ul>
+          <li><a href="#">القاهرة الجديدة</a></li>
+          <li><a href="#">مدينة نصر</a></li>
+          <li><a href="#">الشيخ زايد</a></li>
+          <li><a href="#">6 أكتوبر</a></li>
+          <li><a href="#">الإسكندرية</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2024 جميع الحقوق محفوظة لـ <span>Master Clean</span></div>
+      <div>صُنع بـ ❤️ في مصر 🇪🇬</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.background = 'rgba(10,22,40,0.98)';
+      nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
+    } else {
+      nav.style.background = 'rgba(10,22,40,0.92)';
+      nav.style.boxShadow = 'none';
+    }
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Animate numbers on scroll
+  const stats = document.querySelectorAll('.stat-num');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.5 });
+
+  stats.forEach(s => {
+    s.style.opacity = '0';
+    s.style.transform = 'translateY(20px)';
+    s.style.transition = 'all 0.6s ease';
+    observer.observe(s);
+  });
+
+  // Cards fade in
+  const cards = document.querySelectorAll('.service-card, .testi-card, .pkg-card');
+  const cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = entry.target.classList.contains('featured')
+            ? 'scale(1.05) translateY(0)'
+            : 'translateY(0)';
+        }, 100);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  cards.forEach((c, i) => {
+    if (!c.classList.contains('featured')) {
+      c.style.opacity = '0';
+      c.style.transform = 'translateY(30px)';
+    } else {
+      c.style.opacity = '0';
+      c.style.transform = 'scale(1.05) translateY(30px)';
+    }
+    c.style.transition = `all 0.5s ease ${i * 0.08}s`;
+    cardObserver.observe(c);
+  });
+</script>
+</body>
+</html>
